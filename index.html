@@ -1,0 +1,449 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Шпаргалка: команды CMD для Windows</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c12 0%, #0f1219 100%);
+            font-family: 'Segoe UI', 'Fira Code', 'Consolas', 'Monaco', 'Cascadia Code', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* карточка-шпаргалка */
+        .cheat-card {
+            max-width: 1300px;
+            width: 100%;
+            background: #0b0e14;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 65, 0.15);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        /* хэдер с заголовком */
+        .card-header {
+            padding: 1.5rem 2rem;
+            background: #07090e;
+            border-bottom: 2px solid #1f9e4d;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+        }
+
+        .title-section h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0ffd0 0%, #8effb2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-family: 'Segoe UI', 'Fira Code', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-section h1::before {
+            content: "❯❯";
+            color: #2ecc71;
+            font-weight: 400;
+            font-size: 1.8rem;
+            background: none;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            color: #2ecc71;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: #8e9aaf;
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
+            border-left: 3px solid #2ecc71;
+            padding-left: 0.75rem;
+        }
+
+        .badge-save {
+            background: #1a2a1f;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b3ffcf;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #2ecc7144;
+            backdrop-filter: blur(2px);
+        }
+
+        .badge-save span {
+            font-size: 1.2rem;
+        }
+
+        /* таблица — главная фишка */
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 0.5rem 1rem 0.5rem;
+        }
+
+        .cmd-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            background: #0b0e14;
+        }
+
+        /* заголовки таблицы */
+        .cmd-table thead tr {
+            background: #10141e;
+            border-bottom: 2px solid #2ecc71;
+        }
+
+        .cmd-table th {
+            text-align: left;
+            padding: 1rem 1rem;
+            color: #dcfce8;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: #0f131c;
+        }
+
+        .cmd-table th:first-child {
+            border-top-left-radius: 12px;
+        }
+        .cmd-table th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        /* строки таблицы */
+        .cmd-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #1e2432;
+            color: #e2e8f0;
+            vertical-align: top;
+        }
+
+        /* категория — жирный, с акцентом */
+        .category-cell {
+            font-weight: 700;
+            color: #b0f7c0;
+            background-color: #0f131e;
+            border-left: 3px solid #2ecc71;
+            font-size: 0.9rem;
+        }
+
+        /* команда — моноширинный блок */
+        .cmd-cell {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            background: #0c0f16;
+            color: #e5f7e9;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+        @media (max-width: 680px) {
+            .cmd-cell {
+                white-space: normal;
+                word-break: break-word;
+            }
+        }
+
+        /* описание */
+        .desc-cell {
+            color: #cbd5e6;
+            line-height: 1.4;
+        }
+
+        /* стили для объединённых строк (категория) */
+        .cmd-table tbody tr:first-child td.category-cell {
+            border-top: 1px solid #2ecc7133;
+        }
+
+        /* подвал с призывом */
+        .card-footer {
+            padding: 1.4rem 2rem;
+            background: #070a10;
+            border-top: 1px solid #1f2a2a;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .save-zone {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0e141f;
+            padding: 0.5rem 1.2rem;
+            border-radius: 48px;
+            border: 1px solid #2b5a3a;
+        }
+
+        .save-zone span:first-child {
+            font-size: 1.4rem;
+        }
+
+        .save-zone code {
+            background: none;
+            font-size: 1rem;
+            color: #adee8f;
+        }
+
+        .subscribe-btn {
+            background: #1f9e4d;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-family: 'Segoe UI', monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #0a120e;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        .subscribe-btn:hover {
+            background: #2bbf62;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(46, 204, 113, 0.45);
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: #6f7a8c;
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-note a {
+            color: #8affb0;
+            text-decoration: none;
+        }
+
+        /* акцент для команд в профи-блоке */
+        .cmd-cell i {
+            font-style: normal;
+            background: #1e2a2a;
+            padding: 0.1rem 0.3rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        /* адаптив */
+        @media (max-width: 760px) {
+            .card-header {
+                flex-direction: column;
+                padding: 1.2rem 1.2rem;
+            }
+            .cmd-table th, .cmd-table td {
+                padding: 0.7rem 0.7rem;
+                font-size: 0.8rem;
+            }
+            .title-section h1 {
+                font-size: 1.4rem;
+            }
+            .card-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* подчеркивание при наведении */
+        .cmd-table tr:hover td {
+            background-color: #11161f;
+            transition: 0.1s;
+        }
+    </style>
+</head>
+<body>
+<div class="cheat-card">
+    <div class="card-header">
+        <div class="title-section">
+            <h1>CMD CHEAT SHEET</h1>
+            <div class="sub">Windows Command Line — главные команды для работы, администрирования и SEO-специалиста</div>
+        </div>
+        <div class="badge-save">
+            <span>📌</span> сохрани шпаргалку · 18 команд
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="cmd-table">
+            <thead>
+                <tr>
+                    <th>Категория</th>
+                    <th>Команда</th>
+                    <th>Что делает</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- НАВИГАЦИЯ -->
+                <tr>
+                    <td class="category-cell" rowspan="4">📁 Навигация</td>
+                    <td class="cmd-cell"><code>dir</code></td>
+                    <td class="desc-cell">Показать содержимое папки</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>cd ..</code></td>
+                    <td class="desc-cell">Подняться на уровень выше</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>cd \</code></td>
+                    <td class="desc-cell">Перейти в корень диска</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>D:</code></td>
+                    <td class="desc-cell">Переключиться на диск D</td>
+                </tr>
+
+                <!-- ФАЙЛЫ -->
+                <tr>
+                    <td class="category-cell" rowspan="4">🗄️ Файлы</td>
+                    <td class="cmd-cell"><code>mkdir папка</code></td>
+                    <td class="desc-cell">Создать папку</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>rmdir /s папка</code></td>
+                    <td class="desc-cell">Удалить папку со всем содержимым</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>copy файл новый_файл</code></td>
+                    <td class="desc-cell">Скопировать файл</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>del файл</code></td>
+                    <td class="desc-cell">Удалить файл</td>
+                </tr>
+
+                <!-- СЕТЬ -->
+                <tr>
+                    <td class="category-cell" rowspan="3">🌐 Сеть</td>
+                    <td class="cmd-cell"><code>ipconfig</code></td>
+                    <td class="desc-cell">Показать IP-адрес и сетевые настройки</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>ping ya.ru</code></td>
+                    <td class="desc-cell">Проверить доступ к интернету</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>nslookup site.ru</code></td>
+                    <td class="desc-cell">Узнать IP-адрес сайта</td>
+                </tr>
+
+                <!-- СИСТЕМА -->
+                <tr>
+                    <td class="category-cell" rowspan="4">⚙️ Система</td>
+                    <td class="cmd-cell"><code>systeminfo</code></td>
+                    <td class="desc-cell">Вся информация о компьютере</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>tasklist</code></td>
+                    <td class="desc-cell">Список запущенных процессов</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>taskkill /IM chrome.exe /F</code></td>
+                    <td class="desc-cell">Принудительно закрыть процесс</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>shutdown /s /t 0</code></td>
+                    <td class="desc-cell">Выключить компьютер сейчас</td>
+                </tr>
+
+                <!-- ПРОФИ / ПРОДВИНУТЫЕ -->
+                <tr>
+                    <td class="category-cell" rowspan="2">🚀 Профи</td>
+                    <td class="cmd-cell"><code>команда > файл.txt</code></td>
+                    <td class="desc-cell">Сохранить результат в файл</td>
+                </tr>
+                <tr>
+                    <td class="cmd-cell"><code>команда | more</code></td>
+                    <td class="desc-cell">Просмотреть результат постранично</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-footer">
+        <div class="save-zone">
+            <span>📌</span>
+            <code>сохрани_шпаргалку</code>
+            <span>💾</span>
+        </div>
+        <div class="footer-note">
+            <span>🖥️ CMD для Windows</span>
+            <span>|</span>
+            <a href="#" id="copyTableBtn">📋 скопировать таблицу</a>
+        </div>
+        <button class="subscribe-btn" id="subscribeMockBtn">
+            ➕ Подписаться · Программирование + SEO
+        </button>
+    </div>
+</div>
+
+<script>
+    // кнопка копирования таблицы в виде текста (удобно)
+    const copyBtn = document.getElementById('copyTableBtn');
+    copyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        let tableText = "Шпаргалка CMD (Windows)\n\n";
+        const rows = document.querySelectorAll('.cmd-table tbody tr');
+        let currentCategory = "";
+        for (let row of rows) {
+            const categoryCell = row.querySelector('.category-cell');
+            const cmdCell = row.querySelector('.cmd-cell');
+            const descCell = row.querySelector('.desc-cell');
+            if (categoryCell && categoryCell.rowSpan > 0 && row.cells[0] === categoryCell) {
+                currentCategory = categoryCell.innerText.trim().replace(/[📁🗄️🌐⚙️🚀]/g, '').trim();
+            }
+            const command = cmdCell ? cmdCell.innerText.trim() : "";
+            const description = descCell ? descCell.innerText.trim() : "";
+            if (command && description) {
+                tableText += `[${currentCategory}] ${command} — ${description}\n`;
+            }
+        }
+        navigator.clipboard.writeText(tableText).then(() => {
+            const originalText = copyBtn.innerText;
+            copyBtn.innerText = '✅ скопировано!';
+            setTimeout(() => {
+                copyBtn.innerText = originalText;
+            }, 2000);
+        }).catch(() => {
+            alert('Нажмите Ctrl+C, чтобы скопировать');
+        });
+    });
+
+    // имитация подписки (для демонстрации, ссылка на vk)
+    const subBtn = document.getElementById('subscribeMockBtn');
+    subBtn.addEventListener('click', () => {
+        // ссылка на сообщество VK 
+        window.open('https://vk.com/club228674224', '_blank');
+    });
+</script>
+</body>
+</html>
